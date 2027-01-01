@@ -58,7 +58,7 @@ for (const file of ["styles.css", "app.js", "favicon.svg", "staff.html", "_heade
 if (!staff.includes("100.111.160.110:3001") || !staff.includes("NetBird") || !staff.includes('noindex,nofollow')) {
   throw new Error("Staff access page must retain private NetBird-only access instructions and noindex metadata.");
 }
-if (!js.includes("navigator.clipboard.writeText") || !js.includes("Good day Warkfin ICT Center.") || !js.includes("guideContent") || !js.includes("customerType") || !js.includes("studentCategory") || !js.includes("openWarkfinChat") || !js.includes("launchEmbeddedChat") || !js.includes("Tawk_API.maximize") || !js.includes("warkfin:tawk-ready") || js.includes("window.open(")) {
+if (!js.includes("navigator.clipboard.writeText") || !js.includes("Good day Warkfin ICT Center.") || !js.includes("guideContent") || !js.includes("customerType") || !js.includes("studentCategory") || !js.includes("openWarkfinChat") || !js.includes("launchEmbeddedChat") || !js.includes("api.maximize") || !js.includes("warkfin:tawk-ready") || js.includes("window.open(")) {
   throw new Error("In-page Warkfin chat launcher or enquiry handoff is missing.");
 }
 if (!html.includes("warkfinChatButton") || !html.includes("warkfinChatNotice") || !html.includes("warkfin:tawk-ready") || !css.includes(".warkfin-chat-launcher") || !css.includes(".warkfin-chat-notice")) {
