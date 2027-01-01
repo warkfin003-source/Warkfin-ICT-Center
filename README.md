@@ -14,11 +14,7 @@ The public-facing website for Warkfin ICT Center, serving students and the wider
 - Tagline: “Now Made Easy @ Warkfin ICT Center — UNICAL”
 - Motto: “What God Cannot Do Does Not Exist.”
 - Location: Malabor, Behind Hall 6 (Female Hostel), University of Calabar, Calabar, Cross River State, Nigeria.
-- Official WhatsApp Business customer-support number: 0816 601 7588 (`+2348166017588`).
-- Customer support is private one-to-one WhatsApp messaging; customers are not placed in a shared group.
-- The support number can be used on one primary phone plus up to four linked devices for the owner and four staff members. Staff must coordinate internally to avoid duplicate replies; basic linked devices do not provide individual chat assignment or agent audit logs.
-- Meta Business Suite native WhatsApp Inbox sync is not currently available in Nigeria; verify availability again if Meta changes regional support.
-
+- Customer support uses tawk.to private one-to-one website live chat, with separate agent logins for staff.\n
 ## Public service catalogue
 - UNICAL Post-UTME registration and screening assistance; school-fee payment guidance for freshers and returning students; school-fee reprints; sundry payments; inter-university transfer; admission PINs and letters; acceptance-fee assistance; O'Level verification; profile creation and online screening; UNICAL files and file bags.
 - JAMB change of institution/course, result slips and admission-letter assistance.
@@ -33,9 +29,7 @@ Public prices are intentionally not displayed. Current charges, external portal 
 ## Website features
 - Responsive homepage, About, Services, Team, FAQ and Contact sections.
 - Detailed service directory and quick Service Guide.
-- WhatsApp enquiry form that prepares a message for the visitor to review and send.
-- Dedicated Customer Support Desk section with the official WhatsApp number and private-chat expectations.
-- Staff Login information page, separate from the public customer website.
+- Enquiry form prepares a summary for customers to copy into the private tawk.to live chat.\n- Dedicated tawk.to Customer Support Desk and private customer chat widget.\n- Staff Login information page, separate from the public customer website.
 - No public customer database, payment collection, customer portal or job-tracking API.
 
 ## Privacy and security
@@ -54,3 +48,11 @@ Public prices are intentionally not displayed. Current charges, external portal 
 
 ## Future custom domain
 The free Cloudflare Pages address is the current production address. The custom domain `warkfinictcenter.com` has not been purchased or connected. Configure it only after domain registration and ownership verification.
+
+## Private customer support chat
+
+- Customer-facing support is provided through the tawk.to live chat widget and direct chat page.
+- tawk.to property/widget identifier: `6b377927ddf5454313e23562/1kb8b2hle`.
+- Staff use separate tawk.to agent accounts; the owner's WhatsApp Business account is not connected to the staff workspace.
+- Website enquiry forms prepare a summary for the customer to copy into the private chat; the website does not silently submit form data to tawk.to.
+- The Cloudflare Pages Content Security Policy explicitly allows the tawk.to widget resources required for chat, frames, fonts, images and websocket connections.
