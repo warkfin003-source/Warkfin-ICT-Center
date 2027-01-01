@@ -27,10 +27,14 @@ const required = [
   "IT/SIWES registration assistance",
   "Black-and-white and colour printing",
   "Photocopying, scanning and document sending",
-  "Binding and spiral binding",
+  "Binding, spiral binding and lamination",
   "Professional CV preparation",
+  "NIN slips and ID-card printing",
+  "WAEC/NECO scratch cards, where available",
+  "Envelopes, UNICAL files and file bags",
   "Passport photographs and digital photo preparation",
   "Graphic design and simple design jobs",
+  "Internet browsing and online form assistance",
   'id="faq"', "Frequently asked"
 ];
 for (const item of required) {
