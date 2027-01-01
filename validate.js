@@ -37,7 +37,7 @@ const required = [
   "Internet browsing and online form assistance", "Customer relationship", "UNICAL / customer category", "New to Warkfin (first-time customer)", "Existing / returning Warkfin customer", "UNICAL fresher", "UNICAL returning / continuing student", "UNICAL finalist", "UNICAL graduate",
   'id="faq"', "Frequently asked",
   'id="support"', "OFFICIAL CUSTOMER SUPPORT",
-  "private one-to-one tawk.to conversation",
+  "private one-to-one chat",
   "We do not add customers to a shared group",
   "0816 601 7588"
 ];
