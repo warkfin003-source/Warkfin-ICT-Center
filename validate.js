@@ -35,7 +35,11 @@ const required = [
   "Passport photographs and digital photo preparation",
   "Graphic design and simple design jobs",
   "Internet browsing and online form assistance",
-  'id="faq"', "Frequently asked"
+  'id="faq"', "Frequently asked",
+  'id="support"', "OFFICIAL CUSTOMER SUPPORT",
+  "private one-to-one WhatsApp conversation",
+  "We do not add customers to a shared group",
+  "0816 601 7588"
 ];
 for (const item of required) {
   if (!html.includes(item)) throw new Error("Public website is missing required content: " + item);
@@ -55,8 +59,8 @@ if (!js.includes("https://wa.me/") || !js.includes("encodeURIComponent") || !js.
 if (!headers.includes("Content-Security-Policy:") || !headers.includes("X-Frame-Options: DENY") || !headers.includes("X-Content-Type-Options: nosniff") || !headers.includes("Referrer-Policy:") || !headers.includes("Permissions-Policy:")) {
   throw new Error("Cloudflare Pages security headers are missing or incomplete.");
 }
-if (!css.includes(".catalogue-grid") || !css.includes(".faq-list")) {
-  throw new Error("Expanded service catalogue or FAQ styling is missing.");
+if (!css.includes(".catalogue-grid") || !css.includes(".faq-list") || !css.includes(".support-wrap") || !css.includes(".support-panel")) {
+  throw new Error("Expanded service catalogue, FAQ or customer support styling is missing.");
 }
 if (/DATABASE_URL|BOOTSTRAP_OWNER_PASSWORD|SESSION_SECRET|warkfin\.sqlite|better-sqlite3/i.test(html + staff + js + css + headers)) {
   throw new Error("A private database or credential reference was found in the public website.");
