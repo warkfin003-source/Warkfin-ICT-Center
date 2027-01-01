@@ -62,3 +62,27 @@
 .support-step{display:flex;gap:15px;padding:18px 0;border-bottom:1px solid #ffffff1c}.support-step>b{font:800 12px Manrope;color:var(--gold);padding-top:2px}.support-step strong,.support-step small{display:block}.support-step strong{font:700 13px Manrope}.support-step small{font-size:10px;color:#bac7d9;line-height:1.7;margin-top:4px}
 .support-privacy{font-size:10px;line-height:1.8;color:#bac7d9;margin:18px 0 0}
 @media(max-width:680px){.support-wrap{grid-template-columns:1fr;gap:32px}.support-panel{padding:22px}}
+
+/* Branded in-page Warkfin support launcher */
+.warkfin-chat-launcher{position:fixed;right:24px;bottom:22px;z-index:999990;display:grid;justify-items:end;gap:12px;font-family:Inter,Manrope,Arial,sans-serif}
+.warkfin-chat-button{display:flex;align-items:center;gap:11px;min-width:218px;padding:12px 15px;border:1px solid #d9b45e;border-radius:17px;background:linear-gradient(135deg,#142440,#0b172c);color:#fff;box-shadow:0 12px 34px rgba(9,20,39,.28);cursor:pointer;text-align:left;transition:transform .2s,box-shadow .2s}
+.warkfin-chat-button:hover{transform:translateY(-3px);box-shadow:0 17px 38px rgba(9,20,39,.34)}
+.warkfin-chat-button:focus-visible,.warkfin-notice-action:focus-visible,.warkfin-notice-close:focus-visible{outline:3px solid #e4b85e;outline-offset:3px}
+.warkfin-chat-button-icon{width:39px;height:39px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(145deg,#f4d99c,#d7a744);color:#142440;font-size:21px}
+.warkfin-chat-button-copy{display:grid;gap:3px;flex:1}
+.warkfin-chat-button-copy strong{font:800 12px Manrope,Arial,sans-serif;letter-spacing:.1px}
+.warkfin-chat-button-copy small{font-size:10px;color:#c3cfdf}
+.warkfin-chat-button-arrow{color:#e4b85e;font-size:17px}
+.warkfin-chat-notice{position:relative;width:min(330px,calc(100vw - 36px));padding:21px 20px 18px;border:1px solid #e5e9ef;border-radius:19px;background:#fff;color:#142440;box-shadow:0 18px 55px rgba(12,27,49,.2);animation:warkfinNoticeIn .35s ease both}
+.warkfin-chat-notice[hidden]{display:none}
+.warkfin-notice-close{position:absolute;right:11px;top:9px;width:28px;height:28px;border:0;border-radius:50%;background:#f1f4f8;color:#657187;font-size:20px;line-height:1;cursor:pointer}
+.warkfin-notice-kicker{display:flex;align-items:center;gap:7px;margin-bottom:11px;color:#9a7024;font-size:8px;font-weight:900;letter-spacing:1.5px}
+.warkfin-notice-dot{width:7px;height:7px;border-radius:50%;background:#21a36b;box-shadow:0 0 0 4px #21a36b18}
+.warkfin-chat-notice>strong{display:block;padding-right:20px;font:800 20px Manrope,Arial,sans-serif}
+.warkfin-chat-notice p{margin:7px 0 15px;color:#657187;font-size:11px;line-height:1.75}
+.warkfin-notice-action{display:flex;align-items:center;justify-content:space-between;width:100%;padding:11px 13px;border:0;border-radius:10px;background:#142440;color:#fff;font-size:11px;font-weight:800;cursor:pointer}
+.warkfin-notice-action span{color:#e4b85e;font-size:16px}
+.warkfin-chat-launcher.chat-is-open{display:none}
+@keyframes warkfinNoticeIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:600px){.warkfin-chat-launcher{right:14px;bottom:14px}.warkfin-chat-button{min-width:196px;padding:10px 12px}.warkfin-chat-button-icon{width:35px;height:35px}.warkfin-chat-notice{width:min(310px,calc(100vw - 28px))}}
+@media(prefers-reduced-motion:reduce){.warkfin-chat-notice{animation:none}.warkfin-chat-button{transition:none}}
