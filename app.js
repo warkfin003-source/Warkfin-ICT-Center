@@ -18,8 +18,6 @@ function setChatStatus(status){
   if(!chatStatus)return;
   chatStatus.textContent=status==="online"?"Our team is available":status==="away"?"Leave a message anytime":status==="offline"?"Leave an enquiry anytime":"We're here to help";
 }
-let chatOpenRequested=false;
-let noticeDismissed=false;
 let chatWaitTimer=null;
 function showChatFallback(){
   if(chatStatus)chatStatus.textContent="Chat is taking longer than expected";
