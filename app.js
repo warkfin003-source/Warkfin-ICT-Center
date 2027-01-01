@@ -1,4 +1,4 @@
-const WA_NUMBER="2348166017588";
+const TAWK_CHAT_URL="https://tawk.to/chat/6b377927ddf5454313e23562/1kb8b2hle/";
 const menuToggle=document.getElementById("menuToggle");
 const siteNav=document.getElementById("siteNav");
 if(menuToggle&&siteNav){
@@ -17,7 +17,7 @@ document.querySelectorAll("[data-guide]").forEach(button=>button.addEventListene
  const item=guideContent[button.dataset.guide];if(!item)return;
  document.querySelectorAll("[data-guide]").forEach(b=>{const selected=b===button;b.classList.toggle("selected",selected);b.setAttribute("aria-pressed",String(selected));});
  if(guideAnswer)guideAnswer.textContent=item.answer;
- if(guideContact){guideContact.href="https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent("Good day Warkfin ICT Center. I need assistance with "+item.service+". "+item.answer+" Kindly guide me on the next steps.");guideContact.target="_blank";guideContact.rel="noopener noreferrer";guideContact.textContent="Continue on WhatsApp ↗";}
+ if(guideContact){guideContact.href=TAWK_CHAT_URL;guideContact.target="_blank";guideContact.rel="noopener noreferrer";guideContact.textContent="Continue in Warkfin Live Chat ↗";}
 }));
 const requestForm=document.getElementById("requestForm");
 if(requestForm){
@@ -30,9 +30,11 @@ if(requestForm){
   const status=document.getElementById("formStatus");
   if(digits.length<8||digits.length>15){if(status)status.textContent="Please enter a valid phone number (8–15 digits).";return;}
   const body=["Good day Warkfin ICT Center.","","My name is "+name+". I would like to enquire about your service.","","Contact number: "+phone,"Service required: "+service,"Additional details: "+(message||"I would appreciate your guidance on the next steps."),"","Please let me know the process, availability and current charges before proceeding.","","Thank you."].join("\n");
-  const url="https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(body);
-  if(status){status.textContent="Your message is prepared. If WhatsApp does not open automatically, use the link below.";status.replaceChildren();status.append(document.createTextNode("Your message is prepared. "));const link=document.createElement("a");link.href=url;link.target="_blank";link.rel="noopener noreferrer";link.textContent="Open WhatsApp to review and send ↗";status.append(link);}
-  const opened=window.open(url,"_blank","noopener,noreferrer");
+  const opened=window.open(TAWK_CHAT_URL,"_blank","noopener,noreferrer");
+  const showSummary=()=>{
+   if(status){status.replaceChildren();status.append(document.createTextNode("Your private chat has opened. Copy this enquiry summary and paste it into the chat:"));const summary=document.createElement("textarea");summary.readOnly=true;summary.rows=7;summary.value=body;summary.setAttribute("aria-label","Enquiry summary to copy");summary.style.cssText="display:block;width:100%;margin-top:8px;padding:10px;border:1px solid #d8dee8;border-radius:8px;font:12px/1.5 sans-serif";status.append(summary);summary.focus();summary.select();}
+  };
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(body).then(()=>{if(status)status.textContent="Your enquiry summary has been copied. Paste it into the Warkfin private live chat.";}).catch(showSummary);}else{showSummary();}
   if(!opened&&status)status.setAttribute("role","status");
  });
 }
