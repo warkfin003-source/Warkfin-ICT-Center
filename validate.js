@@ -46,7 +46,7 @@ for (const item of required) {
 }
 
 const publicAssets = html + "\n" + js + "\n" + css + "\n" + headers;
-if (/0816[\\s-]?601[\\s-]?7588|\\+234[\\s-]?816[\\s-]?601[\\s-]?7588/.test(publicAssets)) {
+if (/0816[\s-]?601[\s-]?7588|\+234[\s-]?816[\s-]?601[\s-]?7588/.test(publicAssets)) {
   throw new Error("The owner's private phone number must not appear in public website assets.");
 }
 if (html.includes('id="prices"') || /₦\s?[\d,]+/.test(html)) {
