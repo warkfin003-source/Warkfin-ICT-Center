@@ -22,7 +22,7 @@ The public-facing website for Warkfin ICT Center, serving students and the wider
 - NYSC NERD registration, mobilisation, call-up-letter and camp-document assistance.
 - EDC business-plan support; EDC, GST, ENT and GSS/GST registration assistance.
 - Research and project documents, assignments, term papers, group work, presentations, book/chapter reviews, data analysis/management and IT/SIWES registration.
-- Typing, document editing, official letters, professional CVs, black-and-white/colour printing, project/general/online printing, photocopying, scanning/sending, binding/spiral binding, NIN slips/ID cards, WAEC/NECO scratch cards where available, envelopes and stationery.
+- Typing, document editing, official letters, professional CVs, black-and-white/colour printing, project/general/online printing, photocopying, scanning/sending, binding/spiral binding/lamination, NIN slips/ID cards, WAEC/NECO scratch cards where available, envelopes and stationery.
 - Internet browsing, computer assistance, passport photographs, graphic design, computer training and digital-literacy support.
 
 Public prices are intentionally not displayed. Current charges, external portal fees, availability and requirements are confirmed with the team before work begins.
