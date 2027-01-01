@@ -9,26 +9,50 @@ const js = read("app.js");
 const headers = read("_headers");
 const required = [
   "Warkfin ICT Center", "0816 601 7588", "Malabor, UNICAL",
-  "Staff Login", "Meet our", "id=\"team\"", "id=\"services\"", "Online registrations",
-  "Printing & photocopy", "requestForm", "Warkfin Service Guide", "data-guide=\"registration\""
+  "Staff Login", "Meet our", 'id="team"', 'id="services"', "Online registrations",
+  "Printing & photocopy", "requestForm", "Warkfin Service Guide", 'data-guide="registration"',
+  'rel="canonical" href="https://warkfinictcenter.pages.dev/"',
+  "UNICAL Post-UTME registration and screening assistance",
+  "School-fee receipt/reprint and sundry payment assistance",
+  "Inter-university transfer process assistance",
+  "JAMB change of institution or course",
+  "NYSC NERD registration support",
+  "NYSC mobilisation and call-up-letter assistance",
+  "EDC business-plan preparation support",
+  "EDC, GST, ENT and GSS/GST registration assistance",
+  "Research and project document preparation",
+  "Assignments and term-paper formatting",
+  "Book and chapter reviews",
+  "Data analysis and data-management support",
+  "IT/SIWES registration assistance",
+  "Black-and-white and colour printing",
+  "Photocopying, scanning and document sending",
+  "Binding and spiral binding",
+  "Professional CV preparation",
+  "Passport photographs and digital photo preparation",
+  "Graphic design and simple design jobs",
+  'id="faq"', "Frequently asked"
 ];
 for (const item of required) {
   if (!html.includes(item)) throw new Error("Public website is missing required content: " + item);
 }
 if (html.includes('id="prices"') || /₦\s?[\d,]+/.test(html)) {
-  throw new Error("Public website must not expose service prices; prices belong inside authenticated customer profiles.");
+  throw new Error("Public website must not expose service prices; current charges are confirmed privately.");
 }
 for (const file of ["styles.css", "app.js", "favicon.svg", "staff.html", "_headers"]) {
   if (!fs.existsSync(path.join(root, file))) throw new Error("Missing website asset: " + file);
 }
-if (!staff.includes("100.111.160.110:3001") || !staff.includes("NetBird")) {
-  throw new Error("Staff access page must retain private NetBird-only access instructions.");
+if (!staff.includes("100.111.160.110:3001") || !staff.includes("NetBird") || !staff.includes('noindex,nofollow')) {
+  throw new Error("Staff access page must retain private NetBird-only access instructions and noindex metadata.");
 }
 if (!js.includes("https://wa.me/") || !js.includes("encodeURIComponent") || !js.includes("Good day Warkfin ICT Center.") || !js.includes("guideContent")) {
   throw new Error("Service request must prepare a URL-encoded WhatsApp message.");
 }
-if (!headers.includes("Content-Security-Policy:") || !headers.includes("X-Frame-Options: DENY") || !headers.includes("X-Content-Type-Options: nosniff") || !headers.includes("Referrer-Policy:")) {
+if (!headers.includes("Content-Security-Policy:") || !headers.includes("X-Frame-Options: DENY") || !headers.includes("X-Content-Type-Options: nosniff") || !headers.includes("Referrer-Policy:") || !headers.includes("Permissions-Policy:")) {
   throw new Error("Cloudflare Pages security headers are missing or incomplete.");
+}
+if (!css.includes(".catalogue-grid") || !css.includes(".faq-list")) {
+  throw new Error("Expanded service catalogue or FAQ styling is missing.");
 }
 if (/DATABASE_URL|BOOTSTRAP_OWNER_PASSWORD|SESSION_SECRET|warkfin\.sqlite|better-sqlite3/i.test(html + staff + js + css + headers)) {
   throw new Error("A private database or credential reference was found in the public website.");
