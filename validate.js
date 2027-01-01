@@ -37,7 +37,7 @@ const required = [
   "Internet browsing and online form assistance",
   'id="faq"', "Frequently asked",
   'id="support"', "OFFICIAL CUSTOMER SUPPORT",
-  "private one-to-one WhatsApp conversation",
+  "private one-to-one live chat",
   "We do not add customers to a shared group",
   "0816 601 7588"
 ];
