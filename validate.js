@@ -8,7 +8,7 @@ const css = read("styles.css");
 const js = read("app.js");
 const headers = read("_headers");
 const required = [
-  "Warkfin ICT Center", "0816 601 7588", "Malabor, UNICAL",
+  "Warkfin ICT Center", "Malabor, UNICAL",
   "Staff Login", "Meet our", 'id="team"', 'id="services"', "Online registrations",
   "Printing & photocopy", "requestForm", "Warkfin Service Guide", 'data-guide="registration"',
   'rel="canonical" href="https://warkfinictcenter.pages.dev/"',
@@ -39,10 +39,15 @@ const required = [
   'id="support"', "OFFICIAL CUSTOMER SUPPORT",
   "private one-to-one chat",
   "We do not add customers to a shared group",
-  "0816 601 7588"
+  "Warkfin Support Desk"
 ];
 for (const item of required) {
   if (!html.includes(item)) throw new Error("Public website is missing required content: " + item);
+}
+
+const publicAssets = html + "\n" + js + "\n" + css + "\n" + headers;
+if (/0816[\\s-]?601[\\s-]?7588|\\+234[\\s-]?816[\\s-]?601[\\s-]?7588/.test(publicAssets)) {
+  throw new Error("The owner's private phone number must not appear in public website assets.");
 }
 if (html.includes('id="prices"') || /₦\s?[\d,]+/.test(html)) {
   throw new Error("Public website must not expose service prices; current charges are confirmed privately.");
