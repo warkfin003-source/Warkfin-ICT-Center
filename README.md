@@ -14,7 +14,8 @@ The public-facing website for Warkfin ICT Center, serving students and the wider
 - Tagline: “Now Made Easy @ Warkfin ICT Center — UNICAL”
 - Motto: “What God Cannot Do Does Not Exist.”
 - Location: Malabor, Behind Hall 6 (Female Hostel), University of Calabar, Calabar, Cross River State, Nigeria.
-- Customer support uses tawk.to private one-to-one website live chat, with separate agent logins for staff.\n
+- Customer support uses tawk.to private one-to-one website live chat, with separate agent logins for staff.
+
 ## Public service catalogue
 - UNICAL Post-UTME registration and screening assistance; school-fee payment guidance for freshers and returning students; school-fee reprints; sundry payments; inter-university transfer; admission PINs and letters; acceptance-fee assistance; O'Level verification; profile creation and online screening; UNICAL files and file bags.
 - JAMB change of institution/course, result slips and admission-letter assistance.
