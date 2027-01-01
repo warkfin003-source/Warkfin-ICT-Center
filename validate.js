@@ -28,7 +28,7 @@ const required = [
   "Black-and-white and colour printing",
   "Photocopying, scanning and document sending",
   "Binding, spiral binding and lamination",
-  "Professional CV preparation",
+  "professional CV preparation",
   "NIN slips and ID-card printing",
   "WAEC/NECO scratch cards, where available",
   "Envelopes, UNICAL files and file bags",
