@@ -27,3 +27,6 @@ After purchasing `warkfinictcenter.com`, configure the custom domain in Settings
 - No public database, API credentials, customer records, staff credentials or payment secrets.
 - The enquiry form does not store submitted data.
 - Staff must connect to NetBird before opening the private Business OS.
+
+
+Deployment configuration is maintained in `.github/workflows/deploy.yml`.
