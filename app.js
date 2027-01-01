@@ -1,0 +1,38 @@
+const WA_NUMBER="2348166017588";
+const menuToggle=document.getElementById("menuToggle");
+const siteNav=document.getElementById("siteNav");
+if(menuToggle&&siteNav){
+  menuToggle.addEventListener("click",()=>{const open=siteNav.classList.toggle("open");menuToggle.setAttribute("aria-expanded",String(open));menuToggle.setAttribute("aria-label",open?"Close navigation":"Open navigation");});
+  siteNav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{siteNav.classList.remove("open");menuToggle.setAttribute("aria-expanded","false");menuToggle.setAttribute("aria-label","Open navigation");}));
+}
+const year=document.getElementById("year");if(year)year.textContent=new Date().getFullYear();
+const guideContent={
+ registration:{answer:"For UNICAL, JAMB, NYSC and other online registration support, tell us the exact portal or process and your deadline. Never send passwords or one-time codes in chat.",service:"Online registration"},
+ printing:{answer:"For printing and document services, let us know the document type, number of pages, colour or black-and-white preference, and finishing needed. We will confirm the current charge before proceeding.",service:"Printing and document services"},
+ academic:{answer:"For project formatting, typing, presentations and academic document support, tell us the document type, page count and deadline. Please do not share confidential research data in a public enquiry.",service:"Academic document support"},
+ ict:{answer:"For computer, browsing, passport photo, training or general ICT help, briefly describe the device or task and when you need assistance.",service:"General ICT support"}
+};
+const guideAnswer=document.getElementById("guideAnswer"),guideContact=document.getElementById("guideContact");
+document.querySelectorAll("[data-guide]").forEach(button=>button.addEventListener("click",()=>{
+ const item=guideContent[button.dataset.guide];if(!item)return;
+ document.querySelectorAll("[data-guide]").forEach(b=>{const selected=b===button;b.classList.toggle("selected",selected);b.setAttribute("aria-pressed",String(selected));});
+ if(guideAnswer)guideAnswer.textContent=item.answer;
+ if(guideContact){guideContact.href="https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent("Good day Warkfin ICT Center. I need assistance with "+item.service+". "+item.answer+" Kindly guide me on the next steps.");guideContact.target="_blank";guideContact.rel="noopener noreferrer";guideContact.textContent="Continue on WhatsApp ↗";}
+}));
+const requestForm=document.getElementById("requestForm");
+if(requestForm){
+ requestForm.addEventListener("submit",event=>{
+  event.preventDefault();
+  if(!requestForm.reportValidity())return;
+  const data=new FormData(requestForm);
+  const name=String(data.get("name")||"").trim(),phone=String(data.get("phone")||"").trim(),service=String(data.get("service")||"").trim(),message=String(data.get("message")||"").trim();
+  const digits=phone.replace(/[^0-9]/g,"");
+  const status=document.getElementById("formStatus");
+  if(digits.length<8||digits.length>15){if(status)status.textContent="Please enter a valid phone number (8–15 digits).";return;}
+  const body=["Good day Warkfin ICT Center.","","My name is "+name+". I would like to enquire about your service.","","Contact number: "+phone,"Service required: "+service,"Additional details: "+(message||"I would appreciate your guidance on the next steps."),"","Please let me know the process, availability and current charges before proceeding.","","Thank you."].join("\n");
+  const url="https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(body);
+  if(status){status.textContent="Your message is prepared. If WhatsApp does not open automatically, use the link below.";status.replaceChildren();status.append(document.createTextNode("Your message is prepared. "));const link=document.createElement("a");link.href=url;link.target="_blank";link.rel="noopener noreferrer";link.textContent="Open WhatsApp to review and send ↗";status.append(link);}
+  const opened=window.open(url,"_blank","noopener,noreferrer");
+  if(!opened&&status)status.setAttribute("role","status");
+ });
+}
