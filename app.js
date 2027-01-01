@@ -6,6 +6,58 @@ if(menuToggle&&siteNav){
   siteNav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{siteNav.classList.remove("open");menuToggle.setAttribute("aria-expanded","false");menuToggle.setAttribute("aria-label","Open navigation");}));
 }
 const year=document.getElementById("year");if(year)year.textContent=new Date().getFullYear();
+
+const chatLauncher=document.getElementById("warkfinChatLauncher");
+const chatButton=document.getElementById("warkfinChatButton");
+const chatNotice=document.getElementById("warkfinChatNotice");
+const noticeClose=document.getElementById("warkfinNoticeClose");
+const noticeOpen=document.getElementById("warkfinNoticeOpen");
+const chatStatus=document.getElementById("warkfinChatStatus");
+let chatReady=false;
+let chatOpenRequested=false;
+function setChatStatus(status){
+  if(!chatStatus)return;
+  chatStatus.textContent=status==="online"?"Our team is available":status==="away"?"Leave a message anytime":status==="offline"?"Leave an enquiry anytime":"We're here to help";
+}
+function openWarkfinChat(){
+  chatOpenRequested=true;
+  if(chatNotice)chatNotice.hidden=true;
+  if(window.Tawk_API&&typeof window.Tawk_API.showWidget==="function"&&typeof window.Tawk_API.maximize==="function"){
+    window.Tawk_API.showWidget();
+    window.Tawk_API.maximize();
+    return;
+  }
+  if(chatReady){
+    window.open(TAWK_CHAT_URL,"_blank","noopener,noreferrer");
+    return;
+  }
+  let attempts=0;
+  const waitForChat=()=>{
+    if(window.Tawk_API&&typeof window.Tawk_API.showWidget==="function"&&typeof window.Tawk_API.maximize==="function"){
+      window.Tawk_API.showWidget();
+      window.Tawk_API.maximize();
+    }else if(++attempts<16){
+      window.setTimeout(waitForChat,250);
+    }else{
+      window.open(TAWK_CHAT_URL,"_blank","noopener,noreferrer");
+    }
+  };
+  waitForChat();
+}
+if(chatButton)chatButton.addEventListener("click",openWarkfinChat);
+if(noticeOpen)noticeOpen.addEventListener("click",openWarkfinChat);
+if(noticeClose)noticeClose.addEventListener("click",()=>{if(chatNotice)chatNotice.hidden=true;});
+document.querySelectorAll("[data-open-warkfin-chat]").forEach(link=>link.addEventListener("click",event=>{
+  event.preventDefault();
+  openWarkfinChat();
+}));
+if(chatLauncher){
+  window.setTimeout(()=>{
+    if(!chatOpenRequested&&chatNotice&&!chatNotice.hidden===false){
+      chatNotice.hidden=false;
+    }
+  },7000);
+}
 const guideContent={
  registration:{answer:"For UNICAL, JAMB, NYSC and other online registration support, tell us the exact portal or process and your deadline. Never send passwords or one-time codes in chat.",service:"Online registration"},
  printing:{answer:"For printing and document services, let us know the document type, number of pages, colour or black-and-white preference, and finishing needed. We will confirm the current charge before proceeding.",service:"Printing and document services"},
@@ -17,7 +69,7 @@ document.querySelectorAll("[data-guide]").forEach(button=>button.addEventListene
  const item=guideContent[button.dataset.guide];if(!item)return;
  document.querySelectorAll("[data-guide]").forEach(b=>{const selected=b===button;b.classList.toggle("selected",selected);b.setAttribute("aria-pressed",String(selected));});
  if(guideAnswer)guideAnswer.textContent=item.answer;
- if(guideContact){guideContact.href=TAWK_CHAT_URL;guideContact.target="_blank";guideContact.rel="noopener noreferrer";guideContact.textContent="Continue in Warkfin Live Chat ↗";}
+ if(guideContact){guideContact.href="#support";guideContact.removeAttribute("target");guideContact.removeAttribute("rel");guideContact.setAttribute("data-open-warkfin-chat","");}
 }));
 const requestForm=document.getElementById("requestForm");
 if(requestForm){
@@ -30,11 +82,10 @@ if(requestForm){
   const status=document.getElementById("formStatus");
   if(digits.length<8||digits.length>15){if(status)status.textContent="Please enter a valid phone number (8–15 digits).";return;}
   const body=["Good day Warkfin ICT Center.","","My name is "+name+". I would like to enquire about your service.","","Contact number: "+phone,"Customer relationship: "+customerType,"UNICAL / customer category: "+studentCategory,"Service required: "+service,"Additional details: "+(message||"I would appreciate your guidance on the next steps."),"","Please let me know the process, availability and current charges before proceeding.","","Thank you."].join("\n");
-  const opened=window.open(TAWK_CHAT_URL,"_blank","noopener,noreferrer");
+  openWarkfinChat();
   const showSummary=()=>{
-   if(status){status.replaceChildren();status.append(document.createTextNode("Your private chat has opened. Copy this enquiry summary and paste it into the chat:"));const summary=document.createElement("textarea");summary.readOnly=true;summary.rows=7;summary.value=body;summary.setAttribute("aria-label","Enquiry summary to copy");summary.style.cssText="display:block;width:100%;margin-top:8px;padding:10px;border:1px solid #d8dee8;border-radius:8px;font:12px/1.5 sans-serif";status.append(summary);summary.focus();summary.select();}
+   if(status){status.replaceChildren();status.append(document.createTextNode("Your enquiry summary is ready. Paste it into the Warkfin chat when it opens:"));const summary=document.createElement("textarea");summary.readOnly=true;summary.rows=7;summary.value=body;summary.setAttribute("aria-label","Enquiry summary to copy");summary.style.cssText="display:block;width:100%;margin-top:8px;padding:10px;border:1px solid #d8dee8;border-radius:8px;font:12px/1.5 sans-serif";status.append(summary);summary.focus();summary.select();}
   };
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(body).then(()=>{if(status)status.textContent="Your enquiry summary has been copied. Paste it into the Warkfin private live chat.";}).catch(showSummary);}else{showSummary();}
-  if(!opened&&status)status.setAttribute("role","status");
  });
 }
