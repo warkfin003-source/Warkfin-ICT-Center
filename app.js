@@ -13,7 +13,6 @@ const chatNotice=document.getElementById("warkfinChatNotice");
 const noticeClose=document.getElementById("warkfinNoticeClose");
 const noticeOpen=document.getElementById("warkfinNoticeOpen");
 const chatStatus=document.getElementById("warkfinChatStatus");
-let chatReady=false;
 let chatOpenRequested=false;
 let noticeDismissed=false;
 function setChatStatus(status){
@@ -26,10 +25,6 @@ function openWarkfinChat(){
   if(window.Tawk_API&&typeof window.Tawk_API.showWidget==="function"&&typeof window.Tawk_API.maximize==="function"){
     window.Tawk_API.showWidget();
     window.Tawk_API.maximize();
-    return;
-  }
-  if(chatReady){
-    window.open(TAWK_CHAT_URL,"_blank","noopener,noreferrer");
     return;
   }
   let attempts=0;
