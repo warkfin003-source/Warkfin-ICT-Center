@@ -48,3 +48,17 @@
 .faq-list details p{font-size:12px;color:var(--muted);line-height:1.9;margin:0;padding:0 0 18px;max-width:780px}
 @media(max-width:900px){.catalogue-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.catalogue-grid{grid-template-columns:1fr}.catalogue-card{padding:21px}.catalogue-intro{margin-top:42px}.faq-list summary{font-size:12px}}
+
+
+/* Official customer support desk */
+.support-section{background:linear-gradient(135deg,#101b35,#1b3454);color:#fff}
+.support-wrap{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.support-copy h2{margin:14px 0 20px}.support-copy>p{max-width:470px;color:#c4cfdf;font-size:13px;line-height:1.9}
+.support-number{display:flex;align-items:center;gap:13px;margin:25px 0}
+.support-whatsapp{width:47px;height:47px;border-radius:15px;background:#19ad6825;color:#55d89a;display:grid;place-items:center;font-size:25px}
+.support-number small,.support-number strong{display:block}.support-number small{font-size:8px;letter-spacing:1.5px;color:#aab9ce;font-weight:800}.support-number strong{font:700 20px Manrope;color:#fff;margin-top:3px}
+.support-panel{padding:28px;border:1px solid #ffffff2b;border-radius:20px;background:#ffffff0c}
+.support-panel-kicker{font-size:9px;letter-spacing:1.6px;color:var(--gold);font-weight:800}
+.support-step{display:flex;gap:15px;padding:18px 0;border-bottom:1px solid #ffffff1c}.support-step>b{font:800 12px Manrope;color:var(--gold);padding-top:2px}.support-step strong,.support-step small{display:block}.support-step strong{font:700 13px Manrope}.support-step small{font-size:10px;color:#bac7d9;line-height:1.7;margin-top:4px}
+.support-privacy{font-size:10px;line-height:1.8;color:#bac7d9;margin:18px 0 0}
+@media(max-width:680px){.support-wrap{grid-template-columns:1fr;gap:32px}.support-panel{padding:22px}}
