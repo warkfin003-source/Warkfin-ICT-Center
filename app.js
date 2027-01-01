@@ -70,7 +70,7 @@ window.addEventListener("warkfin:tawk-ready",()=>{
 });
 if(chatButton)chatButton.addEventListener("click",openWarkfinChat);
 if(noticeOpen)noticeOpen.addEventListener("click",openWarkfinChat);
-if(noticeClose)noticeClose.addEventListener("click",()=>{noticeDismissed=true;if(chatNotice)chatNotice.hidden=true;});
+if(noticeClose)noticeClose.addEventListener("click",()=>{noticeDismissed=true;chatOpenRequested=false;if(chatWaitTimer)window.clearTimeout(chatWaitTimer);if(chatNotice)chatNotice.hidden=true;});
 document.addEventListener("click",event=>{
   const link=event.target.closest("[data-open-warkfin-chat]");
   if(link){event.preventDefault();openWarkfinChat();}
