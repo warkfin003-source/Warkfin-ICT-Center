@@ -26,6 +26,9 @@ The public-facing website for Warkfin ICT Center, serving students and the wider
 
 Public prices are intentionally not displayed. Current charges, external portal fees, availability and requirements are confirmed with the team before work begins.
 
+## Customer classification for 2027
+The enquiry form asks customers to identify their relationship with Warkfin (new, existing/returning, or unsure) and their UNICAL/customer category (fresher, continuing/returning student, finalist, graduate, other/non-UNICAL, or prefer not to say). These values are included only in the enquiry summary the visitor chooses to copy into the private live chat. The static public website does not store customer profiles or maintain an active-customer database. Staff should mark a customer as **Active** only inside an approved operational customer-record system when a real enquiry/job is being handled; do not infer active status from an old Gmail contact. Keep the owner's personal Gmail contacts private and do not bulk-import them into a shared workspace.
+
 ## Website features
 - Responsive homepage, About, Services, Team, FAQ and Contact sections.
 - Detailed service directory and quick Service Guide.
