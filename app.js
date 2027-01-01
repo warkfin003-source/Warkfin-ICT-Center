@@ -25,11 +25,11 @@ if(requestForm){
   event.preventDefault();
   if(!requestForm.reportValidity())return;
   const data=new FormData(requestForm);
-  const name=String(data.get("name")||"").trim(),phone=String(data.get("phone")||"").trim(),service=String(data.get("service")||"").trim(),message=String(data.get("message")||"").trim();
+  const name=String(data.get("name")||"").trim(),phone=String(data.get("phone")||"").trim(),customerType=String(data.get("customerType")||"").trim(),studentCategory=String(data.get("studentCategory")||"").trim(),service=String(data.get("service")||"").trim(),message=String(data.get("message")||"").trim();
   const digits=phone.replace(/[^0-9]/g,"");
   const status=document.getElementById("formStatus");
   if(digits.length<8||digits.length>15){if(status)status.textContent="Please enter a valid phone number (8–15 digits).";return;}
-  const body=["Good day Warkfin ICT Center.","","My name is "+name+". I would like to enquire about your service.","","Contact number: "+phone,"Service required: "+service,"Additional details: "+(message||"I would appreciate your guidance on the next steps."),"","Please let me know the process, availability and current charges before proceeding.","","Thank you."].join("\n");
+  const body=["Good day Warkfin ICT Center.","","My name is "+name+". I would like to enquire about your service.","","Contact number: "+phone,"Customer relationship: "+customerType,"UNICAL / customer category: "+studentCategory,"Service required: "+service,"Additional details: "+(message||"I would appreciate your guidance on the next steps."),"","Please let me know the process, availability and current charges before proceeding.","","Thank you."].join("\n");
   const opened=window.open(TAWK_CHAT_URL,"_blank","noopener,noreferrer");
   const showSummary=()=>{
    if(status){status.replaceChildren();status.append(document.createTextNode("Your private chat has opened. Copy this enquiry summary and paste it into the chat:"));const summary=document.createElement("textarea");summary.readOnly=true;summary.rows=7;summary.value=body;summary.setAttribute("aria-label","Enquiry summary to copy");summary.style.cssText="display:block;width:100%;margin-top:8px;padding:10px;border:1px solid #d8dee8;border-radius:8px;font:12px/1.5 sans-serif";status.append(summary);summary.focus();summary.select();}
