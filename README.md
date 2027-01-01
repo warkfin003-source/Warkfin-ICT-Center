@@ -33,7 +33,7 @@ The enquiry form asks customers to identify their relationship with Warkfin (new
 ## Website features
 - Responsive homepage, About, Services, Team, FAQ and Contact sections.
 - Detailed service directory and quick Service Guide.
-- Enquiry form prepares a summary for customers to copy into the private tawk.to live chat.\n- Dedicated tawk.to Customer Support Desk and private customer chat widget.\n- Staff Login information page, separate from the public customer website.
+- Enquiry form prepares a summary for customers to copy into the private tawk.to live chat.\n- Dedicated in-page tawk.to Customer Support Desk with a branded floating launcher, timed welcome prompt and same-tab chat panel.\n- Staff Login information page, separate from the public customer website.
 - No public customer database, payment collection, customer portal or job-tracking API.
 
 ## Privacy and security
