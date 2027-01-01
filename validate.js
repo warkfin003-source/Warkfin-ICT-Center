@@ -37,7 +37,7 @@ const required = [
   "Internet browsing and online form assistance",
   'id="faq"', "Frequently asked",
   'id="support"', "OFFICIAL CUSTOMER SUPPORT",
-  "private one-to-one live chat",
+  "private one-to-one tawk.to conversation",
   "We do not add customers to a shared group",
   "0816 601 7588"
 ];
@@ -53,10 +53,10 @@ for (const file of ["styles.css", "app.js", "favicon.svg", "staff.html", "_heade
 if (!staff.includes("100.111.160.110:3001") || !staff.includes("NetBird") || !staff.includes('noindex,nofollow')) {
   throw new Error("Staff access page must retain private NetBird-only access instructions and noindex metadata.");
 }
-if (!js.includes("https://wa.me/") || !js.includes("encodeURIComponent") || !js.includes("Good day Warkfin ICT Center.") || !js.includes("guideContent")) {
-  throw new Error("Service request must prepare a URL-encoded WhatsApp message.");
+if (!js.includes("https://tawk.to/chat/") || !js.includes("navigator.clipboard.writeText") || !js.includes("Good day Warkfin ICT Center.") || !js.includes("guideContent")) {
+  throw new Error("Service request must prepare an enquiry summary for the private live chat.");
 }
-if (!headers.includes("Content-Security-Policy:") || !headers.includes("X-Frame-Options: DENY") || !headers.includes("X-Content-Type-Options: nosniff") || !headers.includes("Referrer-Policy:") || !headers.includes("Permissions-Policy:")) {
+if (!headers.includes("Content-Security-Policy:") || !headers.includes("https://*.tawk.to") || !headers.includes("wss://*.tawk.to") || !headers.includes("X-Frame-Options: DENY") || !headers.includes("X-Content-Type-Options: nosniff") || !headers.includes("Referrer-Policy:") || !headers.includes("Permissions-Policy:")) {
   throw new Error("Cloudflare Pages security headers are missing or incomplete.");
 }
 if (!css.includes(".catalogue-grid") || !css.includes(".faq-list") || !css.includes(".support-wrap") || !css.includes(".support-panel")) {
