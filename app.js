@@ -14,7 +14,7 @@ const noticeClose=document.getElementById("warkfinNoticeClose");
 const noticeOpen=document.getElementById("warkfinNoticeOpen");
 const chatStatus=document.getElementById("warkfinChatStatus");
 let chatReady=false;
-let chatOpenRequested=false;
+let chatOpenRequested=false;\nlet noticeDismissed=false;
 function setChatStatus(status){
   if(!chatStatus)return;
   chatStatus.textContent=status==="online"?"Our team is available":status==="away"?"Leave a message anytime":status==="offline"?"Leave an enquiry anytime":"We're here to help";
@@ -53,7 +53,7 @@ document.querySelectorAll("[data-open-warkfin-chat]").forEach(link=>link.addEven
 }));
 if(chatLauncher){
   window.setTimeout(()=>{
-    if(!chatOpenRequested&&chatNotice&&!chatNotice.hidden===false){
+    if(!chatOpenRequested&&!noticeDismissed&&chatNotice&&chatNotice.hidden){
       chatNotice.hidden=false;
     }
   },7000);
