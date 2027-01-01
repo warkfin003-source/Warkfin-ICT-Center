@@ -34,7 +34,7 @@ const required = [
   "Envelopes, UNICAL files and file bags",
   "Passport photographs and digital photo preparation",
   "Graphic design and simple design jobs",
-  "Internet browsing and online form assistance",
+  "Internet browsing and online form assistance", "Customer relationship", "UNICAL / customer category", "New to Warkfin (first-time customer)", "Existing / returning Warkfin customer", "UNICAL fresher", "UNICAL returning / continuing student", "UNICAL finalist", "UNICAL graduate",
   'id="faq"', "Frequently asked",
   'id="support"', "OFFICIAL CUSTOMER SUPPORT",
   "private one-to-one tawk.to conversation",
@@ -53,7 +53,7 @@ for (const file of ["styles.css", "app.js", "favicon.svg", "staff.html", "_heade
 if (!staff.includes("100.111.160.110:3001") || !staff.includes("NetBird") || !staff.includes('noindex,nofollow')) {
   throw new Error("Staff access page must retain private NetBird-only access instructions and noindex metadata.");
 }
-if (!js.includes("https://tawk.to/chat/") || !js.includes("navigator.clipboard.writeText") || !js.includes("Good day Warkfin ICT Center.") || !js.includes("guideContent")) {
+if (!js.includes("https://tawk.to/chat/") || !js.includes("navigator.clipboard.writeText") || !js.includes("Good day Warkfin ICT Center.") || !js.includes("guideContent") || !js.includes("customerType") || !js.includes("studentCategory")) {
   throw new Error("Service request must prepare an enquiry summary for the private live chat.");
 }
 if (!headers.includes("Content-Security-Policy:") || !headers.includes("https://*.tawk.to") || !headers.includes("wss://*.tawk.to") || !headers.includes("X-Frame-Options: DENY") || !headers.includes("X-Content-Type-Options: nosniff") || !headers.includes("Referrer-Policy:") || !headers.includes("Permissions-Policy:")) {
