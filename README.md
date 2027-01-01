@@ -1,33 +1,52 @@
 # Warkfin ICT Center — Official Website
 
-Public website for Warkfin ICT Center, the student-facing ICT and digital services centre serving the University of Calabar community.
+The public-facing website for Warkfin ICT Center, serving students and the wider University of Calabar community.
 
-## Website
-- Production website (Cloudflare Pages): https://warkfinictcenter.pages.dev/
-- GitHub Pages address: https://warkfin003-source.github.io/Warkfin-ICT-Center/
-- Intended custom domain: warkfinictcenter.com (activate after domain registration and DNS configuration).
+## Production
+- Cloudflare Pages: https://warkfinictcenter.pages.dev/
+- Repository: https://github.com/warkfin003-source/Warkfin-ICT-Center
+- Production branch: `main`
+- Cloudflare Pages is connected to GitHub for automatic production deployments on updates to `main`.
+- GitHub Pages is retained as a secondary publication workflow.
 
-## Included
-- Responsive public homepage and service descriptions.
-- Team section using service-focused roles rather than invented staff identities.
-- Service Guide (a browser-side guided FAQ, not an AI chatbot).
-- WhatsApp enquiry form; visitors review and send the prepared message themselves.
-- Staff Login information page. The Business OS remains private behind the authorised NetBird network.
-- Public prices are intentionally omitted. Current charges and customer history belong in authenticated customer profiles.
+## Public identity
+- Business name: Warkfin ICT Center
+- Tagline: “Now Made Easy @ Warkfin ICT Center — UNICAL”
+- Motto: “What God Cannot Do Does Not Exist.”
+- Location: Malabor, Behind Hall 6 (Female Hostel), University of Calabar, Calabar, Cross River State, Nigeria.
+- WhatsApp and calls: 0816 601 7588 (`+2348166017588`)
 
-## Deployment
-- Cloudflare Pages is connected to the GitHub repository and automatically builds and deploys updates pushed to the `main` branch.
-- GitHub Actions workflow: `.github/workflows/deploy.yml`
-- The workflow validates the files and deploys the repository root to GitHub Pages.
-- Configure GitHub Pages under Settings → Pages → Build and deployment → GitHub Actions.
+## Public service catalogue
+- UNICAL Post-UTME registration and screening assistance; school-fee payment guidance for freshers and returning students; school-fee reprints; sundry payments; inter-university transfer; admission PINs and letters; acceptance-fee assistance; O'Level verification; profile creation and online screening; UNICAL files and file bags.
+- JAMB change of institution/course, result slips and admission-letter assistance.
+- NYSC NERD registration, mobilisation, call-up-letter and camp-document assistance.
+- EDC business-plan support; EDC, GST, ENT and GSS/GST registration assistance.
+- Research and project documents, assignments, term papers, group work, presentations, book/chapter reviews, data analysis/management and IT/SIWES registration.
+- Typing, document editing, official letters, professional CVs, black-and-white/colour printing, project/general/online printing, photocopying, scanning/sending, binding/spiral binding, NIN slips/ID cards, WAEC/NECO scratch cards where available, envelopes and stationery.
+- Internet browsing, computer assistance, passport photographs, graphic design, computer training and digital-literacy support.
+
+Public prices are intentionally not displayed. Current charges, external portal fees, availability and requirements are confirmed with the team before work begins.
+
+## Website features
+- Responsive homepage, About, Services, Team, FAQ and Contact sections.
+- Detailed service directory and quick Service Guide.
+- WhatsApp enquiry form that prepares a message for the visitor to review and send.
+- Staff Login information page, separate from the public customer website.
+- No public customer database, payment collection, customer portal or job-tracking API.
 
 ## Privacy and security
-- No public database, API credentials, customer records, staff credentials or payment secrets.
-- The enquiry form does not store submitted data.
-- Staff must connect to NetBird before opening the private Business OS.
-- Cloudflare Pages security response headers are configured in the root `_headers` file and checked by `validate.js`.
+- The enquiry form does not store visitor details.
+- Visitors must not send passwords, one-time codes, bank PINs, card details or recovery codes.
+- Staff must connect to the authorised NetBird network before opening the private Warkfin Business OS.
+- The Business OS, database, staff accounts and operational API remain private; they are not hosted by this public site.
+- Cloudflare Pages response headers are configured in the root `_headers` file and checked by `validate.js`.
+- Staff access page uses `noindex,nofollow`.
 
-## Domain
-After purchasing `warkfinictcenter.com`, configure the custom domain in Cloudflare Pages and add the required DNS records at the domain registrar. Confirm domain ownership before changing DNS or enabling HTTPS.
+## Deployment and maintenance
+- Run `node validate.js` before release.
+- Cloudflare Pages deploys the repository root from `main`.
+- GitHub Actions workflow: `.github/workflows/deploy.yml`.
+- Do not add credentials, private database files, customer records, staff secrets or payment keys to this public repository.
 
-Deployment configuration is maintained in `.github/workflows/deploy.yml`.
+## Future custom domain
+The free Cloudflare Pages address is the current production address. The custom domain `warkfinictcenter.com` has not been purchased or connected. Configure it only after domain registration and ownership verification.
