@@ -21,12 +21,13 @@ Public website for Warkfin ICT Center, the student-facing ICT and digital servic
 - The workflow validates the files and deploys the repository root to GitHub Pages.
 - Configure GitHub Pages under Settings → Pages → Build and deployment → GitHub Actions.
 
-## Domain
-After purchasing `warkfinictcenter.com`, configure the custom domain in Cloudflare Pages and add the required DNS records at the domain registrar. Confirm domain ownership before changing DNS or enabling HTTPS.
-
 ## Privacy and security
 - No public database, API credentials, customer records, staff credentials or payment secrets.
 - The enquiry form does not store submitted data.
 - Staff must connect to NetBird before opening the private Business OS.
+- Cloudflare Pages security response headers are configured in the root `_headers` file and checked by `validate.js`.
+
+## Domain
+After purchasing `warkfinictcenter.com`, configure the custom domain in Cloudflare Pages and add the required DNS records at the domain registrar. Confirm domain ownership before changing DNS or enabling HTTPS.
 
 Deployment configuration is maintained in `.github/workflows/deploy.yml`.
