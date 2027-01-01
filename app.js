@@ -14,7 +14,8 @@ const noticeClose=document.getElementById("warkfinNoticeClose");
 const noticeOpen=document.getElementById("warkfinNoticeOpen");
 const chatStatus=document.getElementById("warkfinChatStatus");
 let chatReady=false;
-let chatOpenRequested=false;\nlet noticeDismissed=false;
+let chatOpenRequested=false;
+let noticeDismissed=false;
 function setChatStatus(status){
   if(!chatStatus)return;
   chatStatus.textContent=status==="online"?"Our team is available":status==="away"?"Leave a message anytime":status==="offline"?"Leave an enquiry anytime":"We're here to help";
@@ -46,11 +47,11 @@ function openWarkfinChat(){
 }
 if(chatButton)chatButton.addEventListener("click",openWarkfinChat);
 if(noticeOpen)noticeOpen.addEventListener("click",openWarkfinChat);
-if(noticeClose)noticeClose.addEventListener("click",()=>{if(chatNotice)chatNotice.hidden=true;});
-document.querySelectorAll("[data-open-warkfin-chat]").forEach(link=>link.addEventListener("click",event=>{
-  event.preventDefault();
-  openWarkfinChat();
-}));
+if(noticeClose)noticeClose.addEventListener("click",()=>{noticeDismissed=true;if(chatNotice)chatNotice.hidden=true;});
+document.addEventListener("click",event=>{
+  const link=event.target.closest("[data-open-warkfin-chat]");
+  if(link){event.preventDefault();openWarkfinChat();}
+});
 if(chatLauncher){
   window.setTimeout(()=>{
     if(!chatOpenRequested&&!noticeDismissed&&chatNotice&&chatNotice.hidden){
