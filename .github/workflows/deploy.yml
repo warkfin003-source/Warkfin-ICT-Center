@@ -3,6 +3,8 @@ name: Deploy Warkfin ICT Center website
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -20,6 +22,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Check JavaScript syntax
+        run: node --check app.js && node --check validate.js
       - name: Validate public website
         run: node validate.js
       - name: Configure GitHub Pages
@@ -31,6 +35,7 @@ jobs:
         with:
           path: .
   deploy:
+    if: github.event_name != 'pull_request'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

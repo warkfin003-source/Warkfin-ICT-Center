@@ -1,4 +1,3 @@
-const TAWK_CHAT_URL="https://tawk.to/chat/6b377927ddf5454313e23562/1kb8b2hle/";
 const menuToggle=document.getElementById("menuToggle");
 const siteNav=document.getElementById("siteNav");
 if(menuToggle&&siteNav){
@@ -19,30 +18,59 @@ function setChatStatus(status){
   if(!chatStatus)return;
   chatStatus.textContent=status==="online"?"Our team is available":status==="away"?"Leave a message anytime":status==="offline"?"Leave an enquiry anytime":"We're here to help";
 }
+let chatWaitTimer=null;
+function showChatFallback(){
+  if(chatStatus)chatStatus.textContent="Chat is taking longer than expected";
+  if(chatNotice){
+    chatNotice.hidden=false;
+    const copy=chatNotice.querySelector("p");
+    if(copy)copy.textContent="The secure chat is still connecting. Please try again in a moment. You can keep browsing this website while it loads.";
+    if(noticeOpen)noticeOpen.textContent="Retry secure chat";
+  }
+}
+function launchEmbeddedChat(){
+  const api=window.Tawk_API;
+  if(!api||typeof api.showWidget!=="function"||typeof api.maximize!=="function")return false;
+  try{
+    api.showWidget();
+    api.maximize();
+    if(chatNotice)chatNotice.hidden=true;
+    return true;
+  }catch(error){
+    showChatFallback();
+    return false;
+  }
+}
 function openWarkfinChat(){
   chatOpenRequested=true;
-  if(chatNotice)chatNotice.hidden=true;
-  if(window.Tawk_API&&typeof window.Tawk_API.showWidget==="function"&&typeof window.Tawk_API.maximize==="function"){
-    window.Tawk_API.showWidget();
-    window.Tawk_API.maximize();
-    return;
+  noticeDismissed=false;
+  if(chatNotice){
+    chatNotice.hidden=false;
+    const copy=chatNotice.querySelector("p");
+    if(copy)copy.textContent="Connecting you to the private Warkfin Support Desk. This chat stays on the Warkfin website.";
+    if(noticeOpen)noticeOpen.textContent="Connecting…";
   }
+  if(chatStatus)chatStatus.textContent="Connecting to secure chat…";
+  if(launchEmbeddedChat())return;
   let attempts=0;
   const waitForChat=()=>{
-    if(window.Tawk_API&&typeof window.Tawk_API.showWidget==="function"&&typeof window.Tawk_API.maximize==="function"){
-      window.Tawk_API.showWidget();
-      window.Tawk_API.maximize();
-    }else if(++attempts<16){
-      window.setTimeout(waitForChat,250);
+    if(launchEmbeddedChat())return;
+    attempts+=1;
+    if(attempts<60){
+      chatWaitTimer=window.setTimeout(waitForChat,250);
     }else{
-      window.open(TAWK_CHAT_URL,"_blank","noopener,noreferrer");
+      showChatFallback();
     }
   };
+  if(chatWaitTimer)window.clearTimeout(chatWaitTimer);
   waitForChat();
 }
+window.addEventListener("warkfin:tawk-ready",()=>{
+  if(chatOpenRequested)launchEmbeddedChat();
+});
 if(chatButton)chatButton.addEventListener("click",openWarkfinChat);
 if(noticeOpen)noticeOpen.addEventListener("click",openWarkfinChat);
-if(noticeClose)noticeClose.addEventListener("click",()=>{noticeDismissed=true;if(chatNotice)chatNotice.hidden=true;});
+if(noticeClose)noticeClose.addEventListener("click",()=>{noticeDismissed=true;chatOpenRequested=false;if(chatWaitTimer)window.clearTimeout(chatWaitTimer);if(chatNotice)chatNotice.hidden=true;});
 document.addEventListener("click",event=>{
   const link=event.target.closest("[data-open-warkfin-chat]");
   if(link){event.preventDefault();openWarkfinChat();}

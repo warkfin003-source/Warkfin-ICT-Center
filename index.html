@@ -227,6 +227,7 @@
     var label=document.getElementById("warkfinChatStatus");
     if(label)label.textContent=status==="online"?"Our team is available":status==="away"?"Leave a message anytime":status==="offline"?"Leave an enquiry anytime":"We're here to help";
     window.warkfinTawkReady=true;
+    window.dispatchEvent(new Event("warkfin:tawk-ready"));
   };
   Tawk_API.onStatusChange=function(status){
     var label=document.getElementById("warkfinChatStatus");
