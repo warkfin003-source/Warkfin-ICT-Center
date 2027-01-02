@@ -67,8 +67,11 @@ if (!html.includes('<script src="tawk-loader.js" defer></script>') || /<script[^
 if (!js.includes("Good day Warkfin ICT Center.") || !js.includes("guideContent") || !js.includes("customerType") || !js.includes("studentCategory") || !js.includes("openWarkfinChat") || !js.includes("launchEmbeddedChat") || !js.includes("api.maximize") || !js.includes("warkfin:tawk-ready") || !js.includes("Continue to Warkfin WhatsApp Business") || js.includes("window.open(")) {
   throw new Error("In-page Warkfin chat launcher or enquiry handoff is missing.");
 }
-if (!html.includes("warkfinChatButton") || !html.includes("warkfinChatNotice") || !read("tawk-loader.js").includes("warkfin:tawk-ready") || !css.includes(".warkfin-chat-launcher") || !css.includes(".warkfin-chat-notice")) {
-  throw new Error("Branded support launcher or welcome notice is missing.");
+if (!html.includes("warkfinChatButton") || !html.includes("Warkfin Support Desk") || !html.includes("Need a hand?") || html.includes("warkfinChatNotice") || !read("tawk-loader.js").includes("warkfin:tawk-ready") || !read("tawk-loader.js").includes("autoStart=false") || !read("app.js").includes("api.start({showWidget:true})") || !css.includes(".warkfin-chat-launcher") || !css.includes(".warkfin-chat-button")) {
+  throw new Error("The support launcher must be a single quiet button and connect only after an explicit visitor click.");
+}
+if (read("app.js").includes("},7000);") || read("app.js").includes("warkfinChatNotice")) {
+  throw new Error("The public website must not show a timed support popover or automatic chat invitation.");
 }
 if (!headers.includes("Content-Security-Policy:") || !headers.includes("https://*.tawk.to") || !headers.includes("wss://*.tawk.to") || !headers.includes("X-Frame-Options: DENY") || !headers.includes("X-Content-Type-Options: nosniff") || !headers.includes("Referrer-Policy:") || !headers.includes("Permissions-Policy:")) {
   throw new Error("Cloudflare Pages security headers are missing or incomplete.");
