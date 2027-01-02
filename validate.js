@@ -52,16 +52,19 @@ if (/0816[\s-]?601[\s-]?7588|\+234[\s-]?816[\s-]?601[\s-]?7588/.test(publicAsset
 if (html.includes('id="prices"') || /₦\s?[\d,]+/.test(html)) {
   throw new Error("Public website must not expose service prices; current charges are confirmed privately.");
 }
-for (const file of ["styles.css", "app.js", "favicon.svg", "staff.html", "_headers"]) {
+for (const file of ["styles.css", "app.js", "tawk-loader.js", "favicon.svg", "staff.html", "_headers"]) {
   if (!fs.existsSync(path.join(root, file))) throw new Error("Missing website asset: " + file);
 }
 if (!staff.includes("100.111.160.110:3001") || !staff.includes("NetBird") || !staff.includes('noindex,nofollow')) {
   throw new Error("Staff access page must retain private NetBird-only access instructions and noindex metadata.");
 }
+if (!html.includes('<script src="tawk-loader.js" defer></script>') || /<script[^>]*>[\s\S]*?Tawk_API/.test(html) || !read("tawk-loader.js").includes("https://embed.tawk.to/6b377927ddf5454313e23562/1kb8b2hle") || !read("tawk-loader.js").includes("warkfinTawkReady=true")) {
+  throw new Error("Tawk loader must be external, CSP-compatible and signal readiness after widget load.");
+}
 if (!js.includes("navigator.clipboard.writeText") || !js.includes("Good day Warkfin ICT Center.") || !js.includes("guideContent") || !js.includes("customerType") || !js.includes("studentCategory") || !js.includes("openWarkfinChat") || !js.includes("launchEmbeddedChat") || !js.includes("api.maximize") || !js.includes("warkfin:tawk-ready") || js.includes("window.open(")) {
   throw new Error("In-page Warkfin chat launcher or enquiry handoff is missing.");
 }
-if (!html.includes("warkfinChatButton") || !html.includes("warkfinChatNotice") || !html.includes("warkfin:tawk-ready") || !css.includes(".warkfin-chat-launcher") || !css.includes(".warkfin-chat-notice")) {
+if (!html.includes("warkfinChatButton") || !html.includes("warkfinChatNotice") || !read("tawk-loader.js").includes("warkfin:tawk-ready") || !css.includes(".warkfin-chat-launcher") || !css.includes(".warkfin-chat-notice")) {
   throw new Error("Branded support launcher or welcome notice is missing.");
 }
 if (!headers.includes("Content-Security-Policy:") || !headers.includes("https://*.tawk.to") || !headers.includes("wss://*.tawk.to") || !headers.includes("X-Frame-Options: DENY") || !headers.includes("X-Content-Type-Options: nosniff") || !headers.includes("Referrer-Policy:") || !headers.includes("Permissions-Policy:")) {

@@ -30,7 +30,7 @@ function showChatFallback(){
 }
 function launchEmbeddedChat(){
   const api=window.Tawk_API;
-  if(!api||typeof api.showWidget!=="function"||typeof api.maximize!=="function")return false;
+  if(!window.warkfinTawkReady||!api||typeof api.showWidget!=="function"||typeof api.maximize!=="function")return false;
   try{
     api.showWidget();
     api.maximize();
