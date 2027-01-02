@@ -39,7 +39,7 @@ const required = [
   'id="support"', "OFFICIAL CUSTOMER SUPPORT",
   "private one-to-one chat",
   "We do not add customers to a shared group",
-  "Warkfin Support Desk"
+  "Warkfin Support Desk", "OFFICIAL WHATSAPP BUSINESS", "+234 816 601 7588", "Chat on WhatsApp", "Use website live chat"
 ];
 for (const item of required) {
   if (!html.includes(item)) throw new Error("Public website is missing required content: " + item);
