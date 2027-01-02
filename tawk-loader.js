@@ -2,6 +2,8 @@
 (function(){
   "use strict";
   window.Tawk_API=window.Tawk_API||{};
+  /* Only connect after a visitor deliberately opens the Support Desk. */
+  window.Tawk_API.autoStart=false;
   window.Tawk_LoadStart=new Date();
 
   window.warkfinTawkReady=false;
@@ -21,14 +23,16 @@
 
   window.Tawk_API.onStatusChange=function(status){
     var label=document.getElementById("warkfinChatStatus");
-    if(label)label.textContent=status==="online"?"Our team is available":status==="away"?"Leave a message anytime":"Leave an enquiry anytime";
+    if(label)label.textContent=status==="online"?"Need a hand?":status==="away"?"Leave a message anytime":"Leave an enquiry anytime";
+  };
+
+  window.Tawk_API.onChatStarted=function(){
+    window.dispatchEvent(new Event("warkfin:tawk-started"));
   };
 
   window.Tawk_API.onChatMaximized=function(){
     var launcher=document.getElementById("warkfinChatLauncher");
     if(launcher)launcher.classList.add("chat-is-open");
-    var notice=document.getElementById("warkfinChatNotice");
-    if(notice)notice.hidden=true;
   };
 
   window.Tawk_API.onChatMinimized=function(){
@@ -50,12 +54,6 @@
   script.onerror=function(){
     var status=document.getElementById("warkfinChatStatus");
     if(status)status.textContent="Chat connection unavailable — please retry";
-    var notice=document.getElementById("warkfinChatNotice");
-    if(notice){
-      notice.hidden=false;
-      var copy=notice.querySelector("p");
-      if(copy)copy.textContent="The secure chat service could not load. Please retry shortly or use the official contact option on this page.";
-    }
   };
   (document.head||document.body).appendChild(script);
 })();
