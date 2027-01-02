@@ -46,14 +46,21 @@
     if(launcher)launcher.classList.remove("chat-is-open");
   };
 
-  var script=document.createElement("script");
-  script.async=true;
-  script.src="https://embed.tawk.to/6b377927ddf5454313e23562/1kb8b2hle";
-  script.charset="UTF-8";
-  script.setAttribute("crossorigin","*");
-  script.onerror=function(){
-    var status=document.getElementById("warkfinChatStatus");
-    if(status)status.textContent="Chat connection unavailable — please retry";
-  };
-  (document.head||document.body).appendChild(script);
+  var scriptRequested=false;
+  window.addEventListener("warkfin:load-tawk",function(){
+    if(scriptRequested||window.warkfinTawkReady)return;
+    scriptRequested=true;
+    window.Tawk_LoadStart=new Date();
+    var script=document.createElement("script");
+    script.async=true;
+    script.src="https://embed.tawk.to/6b377927ddf5454313e23562/1kb8b2hle";
+    script.charset="UTF-8";
+    script.setAttribute("crossorigin","*");
+    script.onerror=function(){
+      scriptRequested=false;
+      var status=document.getElementById("warkfinChatStatus");
+      if(status)status.textContent="Chat connection unavailable — click to retry";
+    };
+    (document.head||document.body).appendChild(script);
+  });
 })();

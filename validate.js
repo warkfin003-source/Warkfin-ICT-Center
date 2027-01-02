@@ -73,6 +73,9 @@ if (!html.includes("warkfinChatButton") || !html.includes("Warkfin Support Desk"
 if (read("app.js").includes("},7000);") || read("app.js").includes("warkfinChatNotice")) {
   throw new Error("The public website must not show a timed support popover or automatic chat invitation.");
 }
+if (!js.includes('new Event("warkfin:load-tawk")') || !read("tawk-loader.js").includes('addEventListener("warkfin:load-tawk"') || read("tawk-loader.js").includes('(document.head||document.body).appendChild(script);') && !read("tawk-loader.js").includes('addEventListener("warkfin:load-tawk"')) {
+  throw new Error("Tawk must not load or connect on page visit; it must be requested only after a visitor opens the Support Desk.");
+}
 if (!headers.includes("Content-Security-Policy:") || !headers.includes("https://*.tawk.to") || !headers.includes("wss://*.tawk.to") || !headers.includes("X-Frame-Options: DENY") || !headers.includes("X-Content-Type-Options: nosniff") || !headers.includes("Referrer-Policy:") || !headers.includes("Permissions-Policy:")) {
   throw new Error("Cloudflare Pages security headers are missing or incomplete.");
 }

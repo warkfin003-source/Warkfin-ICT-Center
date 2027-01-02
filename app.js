@@ -34,6 +34,8 @@ function launchEmbeddedChat(){
 function openWarkfinChat(){
   chatOpenRequested=true;
   if(chatStatus)chatStatus.textContent="Connecting…";
+  /* Load the third-party chat only after a deliberate visitor action. */
+  window.dispatchEvent(new Event("warkfin:load-tawk"));
   if(launchEmbeddedChat())return;
   let attempts=0;
   const waitForChat=()=>{
