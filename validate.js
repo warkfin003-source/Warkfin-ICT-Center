@@ -46,8 +46,11 @@ for (const item of required) {
 }
 
 const publicAssets = html + "\n" + js + "\n" + css + "\n" + headers;
-if (/0816[\s-]?601[\s-]?7588|\+234[\s-]?816[\s-]?601[\s-]?7588/.test(publicAssets)) {
-  throw new Error("The owner's private phone number must not appear in public website assets.");
+if (!publicAssets.includes("https://wa.me/2348166017588") || !publicAssets.includes("+234 816 601 7588")) {
+  throw new Error("The official Warkfin WhatsApp Business support channel is missing.");
+}
+if (!js.includes("Continue to Warkfin WhatsApp Business") || !js.includes("encodeURIComponent(body)") || !js.includes('link.target="_blank"')) {
+  throw new Error("The enquiry form must prepare a reviewed WhatsApp message without silently submitting customer data.");
 }
 if (html.includes('id="prices"') || /₦\s?[\d,]+/.test(html)) {
   throw new Error("Public website must not expose service prices; current charges are confirmed privately.");
