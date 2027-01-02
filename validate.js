@@ -58,7 +58,10 @@ for (const file of ["styles.css", "app.js", "tawk-loader.js", "favicon.svg", "st
 if (!staff.includes("100.111.160.110:3001") || !staff.includes("NetBird") || !staff.includes('noindex,nofollow')) {
   throw new Error("Staff access page must retain private NetBird-only access instructions and noindex metadata.");
 }
-if (!html.includes('<script src="tawk-loader.js" defer></script>') || /<script[^>]*>[\\s\\S]*?Tawk_API/.test(html) || !read("tawk-loader.js").includes("https://embed.tawk.to/6b377927ddf5454313e23562/1kb8b2hle") || !read("tawk-loader.js").includes("warkfinTawkReady=true")) {\n  throw new Error("Tawk loader must be external, CSP-compatible and signal readiness after widget load.");\n}\nif (!js.includes("navigator.clipboard.writeText") || !js.includes("Good day Warkfin ICT Center.") || !js.includes("guideContent") || !js.includes("customerType") || !js.includes("studentCategory") || !js.includes("openWarkfinChat") || !js.includes("launchEmbeddedChat") || !js.includes("api.maximize") || !js.includes("warkfin:tawk-ready") || js.includes("window.open(")) {
+if (!html.includes('<script src="tawk-loader.js" defer></script>') || /<script[^>]*>[\s\S]*?Tawk_API/.test(html) || !read("tawk-loader.js").includes("https://embed.tawk.to/6b377927ddf5454313e23562/1kb8b2hle") || !read("tawk-loader.js").includes("warkfinTawkReady=true")) {
+  throw new Error("Tawk loader must be external, CSP-compatible and signal readiness after widget load.");
+}
+if (!js.includes("navigator.clipboard.writeText") || !js.includes("Good day Warkfin ICT Center.") || !js.includes("guideContent") || !js.includes("customerType") || !js.includes("studentCategory") || !js.includes("openWarkfinChat") || !js.includes("launchEmbeddedChat") || !js.includes("api.maximize") || !js.includes("warkfin:tawk-ready") || js.includes("window.open(")) {
   throw new Error("In-page Warkfin chat launcher or enquiry handoff is missing.");
 }
 if (!html.includes("warkfinChatButton") || !html.includes("warkfinChatNotice") || !html.includes("warkfin:tawk-ready") || !css.includes(".warkfin-chat-launcher") || !css.includes(".warkfin-chat-notice")) {
