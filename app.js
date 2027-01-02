@@ -105,11 +105,19 @@ if(requestForm){
   const digits=phone.replace(/[^0-9]/g,"");
   const status=document.getElementById("formStatus");
   if(digits.length<8||digits.length>15){if(status)status.textContent="Please enter a valid phone number (8–15 digits).";return;}
-  const body=["Good day Warkfin ICT Center.","","My name is "+name+". I would like to enquire about your service.","","Contact number: "+phone,"Customer relationship: "+customerType,"UNICAL / customer category: "+studentCategory,"Service required: "+service,"Additional details: "+(message||"I would appreciate your guidance on the next steps."),"","Please let me know the process, availability and current charges before proceeding.","","Thank you."].join("\n");
-  openWarkfinChat();
-  const showSummary=()=>{
-   if(status){status.replaceChildren();status.append(document.createTextNode("Your enquiry summary is ready. Paste it into the Warkfin chat when it opens:"));const summary=document.createElement("textarea");summary.readOnly=true;summary.rows=7;summary.value=body;summary.setAttribute("aria-label","Enquiry summary to copy");summary.style.cssText="display:block;width:100%;margin-top:8px;padding:10px;border:1px solid #d8dee8;border-radius:8px;font:12px/1.5 sans-serif";status.append(summary);summary.focus();summary.select();}
-  };
-  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(body).then(()=>{if(status)status.textContent="Your enquiry summary has been copied. Paste it into the Warkfin private live chat.";}).catch(showSummary);}else{showSummary();}
+  const body=["Good day Warkfin ICT Center.","","My name is "+name+". I would like to enquire about your service.","","Contact number: "+phone,"Customer relationship: "+customerType,"UNICAL / customer category: "+studentCategory,"Service required: "+service,"Additional details: "+(message||"I would appreciate your guidance on the next steps."),"","Please let me know the process, availability and current charges before proceeding.","","Thank you."].join("\\n");
+  if(status){
+   status.replaceChildren();
+   status.append(document.createTextNode("Your enquiry message is ready. Review it, then open WhatsApp to send it to Warkfin ICT Center."));
+   const summary=document.createElement("textarea");
+   summary.readOnly=true;summary.rows=7;summary.value=body;summary.setAttribute("aria-label","Enquiry message to review");
+   summary.style.cssText="display:block;width:100%;margin-top:8px;padding:10px;border:1px solid #d8dee8;border-radius:8px;font:12px/1.5 sans-serif";
+   status.append(summary);
+   const link=document.createElement("a");
+   link.className="btn btn-primary";link.href="https://wa.me/2348166017588?text="+encodeURIComponent(body);
+   link.target="_blank";link.rel="noopener noreferrer";link.textContent="Continue to Warkfin WhatsApp Business ↗";
+   link.style.cssText="display:inline-flex;margin-top:10px";
+   status.append(link);
+  }
  });
 }
