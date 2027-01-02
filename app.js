@@ -6,61 +6,41 @@ if(menuToggle&&siteNav){
 }
 const year=document.getElementById("year");if(year)year.textContent=new Date().getFullYear();
 
-const chatLauncher=document.getElementById("warkfinChatLauncher");
 const chatButton=document.getElementById("warkfinChatButton");
-const chatNotice=document.getElementById("warkfinChatNotice");
-const noticeClose=document.getElementById("warkfinNoticeClose");
-const noticeOpen=document.getElementById("warkfinNoticeOpen");
 const chatStatus=document.getElementById("warkfinChatStatus");
 let chatOpenRequested=false;
-let noticeDismissed=false;
-function setChatStatus(status){
-  if(!chatStatus)return;
-  chatStatus.textContent=status==="online"?"Our team is available":status==="away"?"Leave a message anytime":status==="offline"?"Leave an enquiry anytime":"We're here to help";
-}
 let chatWaitTimer=null;
+let chatConnectionStarted=false;
 function showChatFallback(){
-  if(chatStatus)chatStatus.textContent="Chat is taking longer than expected";
-  if(chatNotice){
-    chatNotice.hidden=false;
-    const copy=chatNotice.querySelector("p");
-    if(copy)copy.textContent="The secure chat is still connecting. Please try again in a moment. You can keep browsing this website while it loads.";
-    if(noticeOpen)noticeOpen.textContent="Retry secure chat";
-  }
+  if(chatStatus)chatStatus.textContent="Chat unavailable — retry";
 }
 function launchEmbeddedChat(){
   const api=window.Tawk_API;
-  if(!window.warkfinTawkReady||!api||typeof api.showWidget!=="function"||typeof api.maximize!=="function")return false;
+  if(!window.warkfinTawkReady||!api||typeof api.showWidget!=="function"||typeof api.maximize!=="function"||typeof api.start!=="function")return false;
   try{
+    if(!chatConnectionStarted){
+      chatConnectionStarted=true;
+      api.start({showWidget:true});
+    }
     api.showWidget();
     api.maximize();
-    if(chatNotice)chatNotice.hidden=true;
     return true;
   }catch(error){
+    chatConnectionStarted=false;
     showChatFallback();
     return false;
   }
 }
 function openWarkfinChat(){
   chatOpenRequested=true;
-  noticeDismissed=false;
-  if(chatNotice){
-    chatNotice.hidden=false;
-    const copy=chatNotice.querySelector("p");
-    if(copy)copy.textContent="Connecting you to the private Warkfin Support Desk. This chat stays on the Warkfin website.";
-    if(noticeOpen)noticeOpen.textContent="Connecting…";
-  }
-  if(chatStatus)chatStatus.textContent="Connecting to secure chat…";
+  if(chatStatus)chatStatus.textContent="Connecting…";
   if(launchEmbeddedChat())return;
   let attempts=0;
   const waitForChat=()=>{
     if(launchEmbeddedChat())return;
     attempts+=1;
-    if(attempts<60){
-      chatWaitTimer=window.setTimeout(waitForChat,250);
-    }else{
-      showChatFallback();
-    }
+    if(attempts<60)chatWaitTimer=window.setTimeout(waitForChat,250);
+    else showChatFallback();
   };
   if(chatWaitTimer)window.clearTimeout(chatWaitTimer);
   waitForChat();
@@ -68,20 +48,18 @@ function openWarkfinChat(){
 window.addEventListener("warkfin:tawk-ready",()=>{
   if(chatOpenRequested)launchEmbeddedChat();
 });
+window.addEventListener("warkfin:tawk-started",()=>{
+  chatConnectionStarted=true;
+  if(chatOpenRequested&&window.Tawk_API&&typeof window.Tawk_API.maximize==="function"){
+    window.Tawk_API.showWidget();
+    window.Tawk_API.maximize();
+  }
+});
 if(chatButton)chatButton.addEventListener("click",openWarkfinChat);
-if(noticeOpen)noticeOpen.addEventListener("click",openWarkfinChat);
-if(noticeClose)noticeClose.addEventListener("click",()=>{noticeDismissed=true;chatOpenRequested=false;if(chatWaitTimer)window.clearTimeout(chatWaitTimer);if(chatNotice)chatNotice.hidden=true;});
 document.addEventListener("click",event=>{
   const link=event.target.closest("[data-open-warkfin-chat]");
   if(link){event.preventDefault();openWarkfinChat();}
 });
-if(chatLauncher){
-  window.setTimeout(()=>{
-    if(!chatOpenRequested&&!noticeDismissed&&chatNotice&&chatNotice.hidden){
-      chatNotice.hidden=false;
-    }
-  },7000);
-}
 const guideContent={
  registration:{answer:"For UNICAL, JAMB, NYSC and other online registration support, tell us the exact portal or process and your deadline. Never send passwords or one-time codes in chat.",service:"Online registration"},
  printing:{answer:"For printing and document services, let us know the document type, number of pages, colour or black-and-white preference, and finishing needed. We will confirm the current charge before proceeding.",service:"Printing and document services"},
