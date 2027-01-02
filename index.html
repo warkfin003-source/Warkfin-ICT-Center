@@ -216,47 +216,8 @@
       <span class="warkfin-chat-button-arrow" aria-hidden="true">↗</span>
     </button>
   </div>
-  <!-- Warkfin ICT Center private customer-support chat -->
-  <!--Start of Tawk.to Script-->
-  <script type="text/javascript">
-  var Tawk_API=window.Tawk_API=window.Tawk_API||{}, Tawk_LoadStart=new Date();
-  Tawk_API.onBeforeLoad=function(){if(typeof Tawk_API.hideWidget==="function")Tawk_API.hideWidget();};
-  Tawk_API.onLoad=function(){
-    if(typeof Tawk_API.hideWidget==="function")Tawk_API.hideWidget();
-    var status=typeof Tawk_API.getStatus==="function"?Tawk_API.getStatus():"";
-    var label=document.getElementById("warkfinChatStatus");
-    if(label)label.textContent=status==="online"?"Our team is available":status==="away"?"Leave a message anytime":status==="offline"?"Leave an enquiry anytime":"We're here to help";
-    window.warkfinTawkReady=true;
-    window.dispatchEvent(new Event("warkfin:tawk-ready"));
-  };
-  Tawk_API.onStatusChange=function(status){
-    var label=document.getElementById("warkfinChatStatus");
-    if(label)label.textContent=status==="online"?"Our team is available":status==="away"?"Leave a message anytime":"Leave an enquiry anytime";
-  };
-  Tawk_API.onChatMaximized=function(){
-    var launcher=document.getElementById("warkfinChatLauncher");
-    if(launcher)launcher.classList.add("chat-is-open");
-    var notice=document.getElementById("warkfinChatNotice");
-    if(notice)notice.hidden=true;
-  };
-  Tawk_API.onChatMinimized=function(){
-    if(typeof Tawk_API.hideWidget==="function")Tawk_API.hideWidget();
-    var launcher=document.getElementById("warkfinChatLauncher");
-    if(launcher)launcher.classList.remove("chat-is-open");
-  };
-  Tawk_API.onChatHidden=function(){
-    var launcher=document.getElementById("warkfinChatLauncher");
-    if(launcher)launcher.classList.remove("chat-is-open");
-  };
-  (function(){
-    var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
-    s1.async=true;
-    s1.src='https://embed.tawk.to/6b377927ddf5454313e23562/1kb8b2hle';
-    s1.charset='UTF-8';
-    s1.setAttribute('crossorigin','*');
-    s0.parentNode.insertBefore(s1,s0);
-  })();
-  </script>
-  <!--End of Tawk.to Script-->
+  <!-- Tawk loader is external because the site Content-Security-Policy blocks inline scripts. -->
+  <script src="tawk-loader.js" defer></script>
+
 </body>
 </html>
