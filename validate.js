@@ -39,15 +39,18 @@ const required = [
   'id="support"', "OFFICIAL CUSTOMER SUPPORT",
   "private one-to-one chat",
   "We do not add customers to a shared group",
-  "Warkfin Support Desk"
+  "Warkfin Support Desk", "OFFICIAL WHATSAPP BUSINESS", "+234 816 601 7588", "Chat on WhatsApp", "Use website live chat"
 ];
 for (const item of required) {
   if (!html.includes(item)) throw new Error("Public website is missing required content: " + item);
 }
 
 const publicAssets = html + "\n" + js + "\n" + css + "\n" + headers;
-if (/0816[\s-]?601[\s-]?7588|\+234[\s-]?816[\s-]?601[\s-]?7588/.test(publicAssets)) {
-  throw new Error("The owner's private phone number must not appear in public website assets.");
+if (!publicAssets.includes("https://wa.me/2348166017588") || !publicAssets.includes("+234 816 601 7588")) {
+  throw new Error("The official Warkfin WhatsApp Business support channel is missing.");
+}
+if (!js.includes("Continue to Warkfin WhatsApp Business") || !js.includes("encodeURIComponent(body)") || !js.includes('link.target="_blank"')) {
+  throw new Error("The enquiry form must prepare a reviewed WhatsApp message without silently submitting customer data.");
 }
 if (html.includes('id="prices"') || /₦\s?[\d,]+/.test(html)) {
   throw new Error("Public website must not expose service prices; current charges are confirmed privately.");
@@ -61,7 +64,7 @@ if (!staff.includes("100.111.160.110:3001") || !staff.includes("NetBird") || !st
 if (!html.includes('<script src="tawk-loader.js" defer></script>') || /<script[^>]*>[\s\S]*?Tawk_API/.test(html) || !read("tawk-loader.js").includes("https://embed.tawk.to/6b377927ddf5454313e23562/1kb8b2hle") || !read("tawk-loader.js").includes("warkfinTawkReady=true")) {
   throw new Error("Tawk loader must be external, CSP-compatible and signal readiness after widget load.");
 }
-if (!js.includes("navigator.clipboard.writeText") || !js.includes("Good day Warkfin ICT Center.") || !js.includes("guideContent") || !js.includes("customerType") || !js.includes("studentCategory") || !js.includes("openWarkfinChat") || !js.includes("launchEmbeddedChat") || !js.includes("api.maximize") || !js.includes("warkfin:tawk-ready") || js.includes("window.open(")) {
+if (!js.includes("Good day Warkfin ICT Center.") || !js.includes("guideContent") || !js.includes("customerType") || !js.includes("studentCategory") || !js.includes("openWarkfinChat") || !js.includes("launchEmbeddedChat") || !js.includes("api.maximize") || !js.includes("warkfin:tawk-ready") || !js.includes("Continue to Warkfin WhatsApp Business") || js.includes("window.open(")) {
   throw new Error("In-page Warkfin chat launcher or enquiry handoff is missing.");
 }
 if (!html.includes("warkfinChatButton") || !html.includes("warkfinChatNotice") || !read("tawk-loader.js").includes("warkfin:tawk-ready") || !css.includes(".warkfin-chat-launcher") || !css.includes(".warkfin-chat-notice")) {

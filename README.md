@@ -14,7 +14,7 @@ The public-facing website for Warkfin ICT Center, serving students and the wider
 - Tagline: “Now Made Easy @ Warkfin ICT Center — UNICAL”
 - Motto: “What God Cannot Do Does Not Exist.”
 - Location: Malabor, Behind Hall 6 (Female Hostel), University of Calabar, Calabar, Cross River State, Nigeria.
-- Customer support uses tawk.to private one-to-one website live chat, with separate agent logins for staff.
+- Customer support offers the official Warkfin WhatsApp Business line (+234 816 601 7588) and tawk.to private one-to-one website live chat, with separate agent logins for staff.
 
 ## Public service catalogue
 - UNICAL Post-UTME registration and screening assistance; school-fee payment guidance for freshers and returning students; school-fee reprints; sundry payments; inter-university transfer; admission PINs and letters; acceptance-fee assistance; O'Level verification; profile creation and online screening; UNICAL files and file bags.
@@ -55,8 +55,8 @@ The free Cloudflare Pages address is the current production address. The custom 
 
 ## Private customer support chat
 
-- Customer-facing support is provided through the tawk.to live chat widget and direct chat page.
+- Customer-facing support is provided through official WhatsApp Business (+234 816 601 7588) and the tawk.to live chat widget.
 - tawk.to property/widget identifier: `6b377927ddf5454313e23562/1kb8b2hle`.
 - Staff use separate tawk.to agent accounts; the owner's WhatsApp Business account is not connected to the staff workspace.
-- Website enquiry forms prepare a summary for the customer to copy into the private chat; the website does not silently submit form data to tawk.to.
+- Website enquiry forms prepare a message for the customer to review and send manually through WhatsApp; no enquiry is silently submitted or stored by the static website.
 - The Cloudflare Pages Content Security Policy explicitly allows the tawk.to widget resources required for chat, frames, fonts, images and websocket connections.

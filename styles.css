@@ -86,3 +86,10 @@
 @keyframes warkfinNoticeIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:600px){.warkfin-chat-launcher{right:14px;bottom:14px}.warkfin-chat-button{min-width:196px;padding:10px 12px}.warkfin-chat-button-icon{width:35px;height:35px}.warkfin-chat-notice{width:min(310px,calc(100vw - 28px))}}
 @media(prefers-reduced-motion:reduce){.warkfin-chat-notice{animation:none}.warkfin-chat-button{transition:none}}
+
+
+/* Clear choice of official WhatsApp and private website live chat */
+.support-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:22px}
+.btn-outline-light{border:1px solid #ffffff70;background:transparent;color:#fff}
+.btn-outline-light:hover{background:#ffffff16}
+@media(max-width:520px){.support-actions{display:grid}.support-actions .btn{width:100%;justify-content:center}}
