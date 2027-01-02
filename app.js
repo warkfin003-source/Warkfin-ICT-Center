@@ -105,7 +105,7 @@ if(requestForm){
   const digits=phone.replace(/[^0-9]/g,"");
   const status=document.getElementById("formStatus");
   if(digits.length<8||digits.length>15){if(status)status.textContent="Please enter a valid phone number (8–15 digits).";return;}
-  const body=["Good day Warkfin ICT Center.","","My name is "+name+". I would like to enquire about your service.","","Contact number: "+phone,"Customer relationship: "+customerType,"UNICAL / customer category: "+studentCategory,"Service required: "+service,"Additional details: "+(message||"I would appreciate your guidance on the next steps."),"","Please let me know the process, availability and current charges before proceeding.","","Thank you."].join("\\n");
+  const body=["Good day Warkfin ICT Center.","","My name is "+name+". I would like to enquire about your service.","","Contact number: "+phone,"Customer relationship: "+customerType,"UNICAL / customer category: "+studentCategory,"Service required: "+service,"Additional details: "+(message||"I would appreciate your guidance on the next steps."),"","Please let me know the process, availability and current charges before proceeding.","","Thank you."].join("\n");
   if(status){
    status.replaceChildren();
    status.append(document.createTextNode("Your enquiry message is ready. Review it, then open WhatsApp to send it to Warkfin ICT Center."));
