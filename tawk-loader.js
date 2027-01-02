@@ -16,7 +16,7 @@
     if(typeof window.Tawk_API.hideWidget==="function")window.Tawk_API.hideWidget();
     var status=typeof window.Tawk_API.getStatus==="function"?window.Tawk_API.getStatus():"";
     var label=document.getElementById("warkfinChatStatus");
-    if(label)label.textContent=status==="online"?"Our team is available":status==="away"?"Leave a message anytime":status==="offline"?"Leave an enquiry anytime":"We're here to help";
+    if(label)label.textContent=status==="offline"?"Leave an enquiry anytime":"Need a hand?";
     window.warkfinTawkReady=true;
     window.dispatchEvent(new Event("warkfin:tawk-ready"));
   };
